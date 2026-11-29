@@ -24,6 +24,9 @@ build:
   rust:
     features: all
     targets: []
+    # Baseline CPU until main.rs carries scalo::require_cpu_floor!().
+    cpu_floor:
+      enabled: false
 publish:
   # Off until v0.1.0 ships (Phase 21 of supply chain plan).
   enabled: false
