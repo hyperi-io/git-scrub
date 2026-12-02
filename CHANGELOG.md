@@ -1,3 +1,10 @@
+## [1.0.5](https://github.com/hyperi-io/git-scrub/compare/v1.0.4...v1.0.5) (2026-12-02)
+
+### Bug Fixes
+
+* catch Claude trailers by address and unprefixed footers ([4ad16c8](https://github.com/hyperi-io/git-scrub/commit/4ad16c8e1ccf5b0cffb442852d8e90fd74cb85c5))
+* purge force-included state files and .mcp.json, support bare clones ([df8d73b](https://github.com/hyperi-io/git-scrub/commit/df8d73b0f7857eaa2cd89c69f8e495fb8f73573e))
+
 ## [1.0.4](https://github.com/hyperi-io/git-scrub/compare/v1.0.3...v1.0.4) (2026-11-19)
 
 ### Bug Fixes
