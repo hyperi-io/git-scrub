@@ -16,6 +16,8 @@ trailers:
   claude:
     - '(?i)^Co-Authored-By:\s*Claude\s*<noreply@anthropic\.com>\s*$'
     - '(?i)^Co-Authored-By:\s*Claude\s+(Opus|Sonnet|Haiku)\s+[\d.]+.*$'
+    # Any co-author at Anthropic's address, whatever the name or a mistyped bracket.
+    - '(?i)^Co-Authored-By:.*@anthropic\.com\W*$'
   copilot:
     - '(?i)^Co-Authored-By:\s*Copilot\s*<copilot@github\.com>\s*$'
     - '(?i)^Co-Authored-By:\s*GitHub Copilot.*$'
@@ -36,7 +38,7 @@ trailers:
 
 footers:
   claude:
-    - '^🤖 Generated with \[Claude Code\]\(https://claude\.com/claude-code\)\s*$'
+    - '^(🤖\s*)?Generated with \[Claude Code\]\([^)]*\)\s*$'
     - '(?i)^Generated with Claude Code\s*$'
   cursor:
     - '(?i)^Generated with Cursor\b.*$'
