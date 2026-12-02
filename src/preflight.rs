@@ -57,8 +57,11 @@ pub struct PreflightReport {
 /// Hard failures (dirty tree, not a repo) return an error.
 pub fn run(repo_dir: &Path) -> Result<PreflightReport, PreflightError> {
     ensure_git_available()?;
-    ensure_is_repo(repo_dir)?;
-    ensure_clean_tree(repo_dir)?;
+    // A bare or mirror clone has no working tree to be dirty.
+    if !is_bare_repo(repo_dir) {
+        ensure_is_repo(repo_dir)?;
+        ensure_clean_tree(repo_dir)?;
+    }
 
     Ok(PreflightReport {
         submodules: detect_submodules(repo_dir),
@@ -75,6 +78,18 @@ fn ensure_git_available() -> Result<(), PreflightError> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Err(PreflightError::GitMissing),
         Err(e) => Err(PreflightError::GitInvoke(e)),
     }
+}
+
+fn is_bare_repo(repo_dir: &Path) -> bool {
+    Command::new("git")
+        .arg("-C")
+        .arg(repo_dir)
+        .arg("rev-parse")
+        .arg("--is-bare-repository")
+        .output()
+        .is_ok_and(|out| {
+            out.status.success() && String::from_utf8_lossy(&out.stdout).trim() == "true"
+        })
 }
 
 fn ensure_is_repo(repo_dir: &Path) -> Result<(), PreflightError> {

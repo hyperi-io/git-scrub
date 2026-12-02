@@ -95,6 +95,10 @@ impl FileMatcher {
         for extra in &opts.include_extra {
             add_with_nested_expansion(&mut purge_builder, "include_extra", "<cli>", extra)?;
         }
+        // A protected name the operator forces in is meant to go, so it joins the purge set.
+        for name in &opts.force_include {
+            add_with_nested_expansion(&mut purge_builder, "force_include", "<cli>", name)?;
+        }
 
         let purge = purge_builder
             .build()
@@ -236,14 +240,9 @@ exclude_by_default:
             force_include: vec!["CLAUDE.md".into()],
             ..Default::default()
         };
-        // CLAUDE.md isn't in purge — force_include only removes the protection,
-        // doesn't add it to purge. So adding it via include_extra:
-        let opts = FileMatcherOptions {
-            include_extra: vec!["CLAUDE.md".into()],
-            ..opts
-        };
         let m = FileMatcher::new(&fixture(), &opts).unwrap();
         assert!(m.should_purge("CLAUDE.md"));
+        assert!(!m.should_purge("STATE.md"));
     }
 
     #[test]
