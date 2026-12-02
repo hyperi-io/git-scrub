@@ -12,6 +12,10 @@ Surgical removal of unwanted content from git history.
 
 Each also runs as `git-scrub <command>`.
 
+![git-scrub auditing a 45-commit repo, planning the scrub as a dry run, then rewriting history with a backup](https://hyperi.io/wp-content/uploads/capture/git-scrub.b2cb236e.gif)
+
+More at <https://hyperi.io/open-source/git-scrub/>.
+
 ## Name and invocation
 
 The binary is `git-scrub` (hyphenated). Git's third-party subcommand
