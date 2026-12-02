@@ -387,6 +387,39 @@ Co-Authored-By: Claude <noreply@anthropic.com>
     }
 
     #[test]
+    fn bundled_matches_claude_variants_seen_in_real_history() {
+        let yaml = include_str!("../../config/patterns/ai-attribution.yaml");
+        let cfg = parse_yaml(yaml).unwrap();
+        let r = AttributionRewriter::new(&cfg, &[]).unwrap();
+        let cases: [(&[u8], usize); 5] = [
+            (
+                b"fix: a\n\nCo-Authored-By: Claude <noreply@anthropic.com)\n",
+                1,
+            ),
+            (
+                b"fix: a\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>\n",
+                1,
+            ),
+            (
+                b"fix: a\n\nGenerated with [Claude Code](https://claude.com/claude-code)\n",
+                1,
+            ),
+            (
+                b"fix: a\n\nGenerated with [Claude Code](https://claude.ai/code)\n",
+                1,
+            ),
+            (
+                b"fix: a\n\nCo-Authored-By: Claude Dupont <claude@example.com>\n",
+                0,
+            ),
+        ];
+        for (input, want) in cases {
+            let (_, dropped) = r.apply_with_drop_count(input);
+            assert_eq!(dropped, want, "input: {}", String::from_utf8_lossy(input));
+        }
+    }
+
+    #[test]
     fn bundled_matches_mixed_case_co_authored_by() {
         let yaml = include_str!("../../config/patterns/ai-attribution.yaml");
         let cfg = parse_yaml(yaml).unwrap();
