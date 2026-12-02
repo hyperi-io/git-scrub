@@ -14,7 +14,8 @@
 # family. These files are commonly symlinked to a STATE.md master so all
 # AI coding tools (Claude, Gemini, Cursor, Codex, …) read the same
 # project state. Removing them by default would break agent integration.
-# Operators can purge them explicitly with `--include <name>`.
+# Operators can purge them explicitly with `--include <name>` or
+# `--force-include <name>`.
 
 purge:
   claude:
@@ -43,6 +44,8 @@ purge:
   replit:
     - '.replit'
     - 'replit.nix'
+  mcp:
+    - '.mcp.json'
   generic:
     - '.specstory/**'
 
