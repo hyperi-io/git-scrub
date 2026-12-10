@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/hyperi-io/git-scrub/compare/v1.0.5...v1.0.6) (2026-12-10)
+
+### Bug Fixes
+
+* **ci:** select runners from the org map ([dbae199](https://github.com/hyperi-io/git-scrub/commit/dbae199222dcd80baf40843c3b1dcb0a496d15da))
+
 ## [1.0.5](https://github.com/hyperi-io/git-scrub/compare/v1.0.4...v1.0.5) (2026-12-02)
 
 ### Bug Fixes
