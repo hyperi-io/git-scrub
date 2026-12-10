@@ -28,7 +28,7 @@ jobs:
   # -------------------------------------------------------------------------
   version:
     name: Next version
-    runs-on: ${{ vars.GH_RUNNER_DEFAULT || 'ubuntu-latest' }}
+    runs-on: ${{ fromJSON(vars.HYPERCI_RUNNERS || '{}')[(github.event.pull_request.head.repo.fork || github.event.repository.visibility == 'public') && 'public' || 'private']['linux-x64'].light }}
     permissions:
       contents: write
       issues: write
@@ -75,7 +75,7 @@ jobs:
   # -------------------------------------------------------------------------
   build-linux:
     name: Build Linux binaries
-    runs-on: ${{ vars.GH_RUNNER_DEFAULT || 'ubuntu-latest' }}
+    runs-on: ubuntu-24.04  # runner-literal: the binaries link against this distro's glibc
     needs: version
     if: needs.version.outputs.release_needed == 'true'
     steps:
@@ -177,7 +177,7 @@ jobs:
   # -------------------------------------------------------------------------
   release:
     name: Semantic Release
-    runs-on: ${{ vars.GH_RUNNER_DEFAULT || 'ubuntu-latest' }}
+    runs-on: ${{ fromJSON(vars.HYPERCI_RUNNERS || '{}')[(github.event.pull_request.head.repo.fork || github.event.repository.visibility == 'public') && 'public' || 'private']['linux-x64'].light }}
     needs: [version, build-linux, build-macos]
     if: needs.version.outputs.release_needed == 'true'
     permissions:
