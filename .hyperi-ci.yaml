@@ -31,3 +31,12 @@ publish:
   # Off until v0.1.0 ships (Phase 21 of supply chain plan).
   enabled: false
   target: oss
+
+licensing:
+  moves:
+    - repo: "hyperi-io/git-scrub"
+      from: "unknown:eed05cd0b06c4a642f72f410bd480f85e0e3624ec380e1685c82694b3b4127e5"
+      to: "Apache-2.0"
+      text: "eed05cd0b06c4a642f72f410bd480f85e0e3624ec380e1685c82694b3b4127e5"
+      gives: "f8e084b307b2d5bbcfc652a79692189bf062e4e94007bebd34a3c008a059ec70"
+      date: "2026-12-31"
