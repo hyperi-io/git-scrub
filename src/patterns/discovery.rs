@@ -37,8 +37,8 @@ pub const EMBEDDED_SUPPLY_CHAIN: &str = include_str!("../../config/patterns/supp
 /// Embedded fallback for `ai-curate.yaml` (compile-time).
 pub const EMBEDDED_AI_CURATE: &str = include_str!("../../config/patterns/ai-curate.yaml");
 
-/// Embedded canonical `AI-TRAINING-POLICY.md` content.
-pub const EMBEDDED_AI_TRAINING_POLICY: &str = include_str!("../../AI-TRAINING-POLICY.md");
+/// The `AI-TRAINING-POLICY.md` that curate writes into a repo.
+pub const EMBEDDED_AI_TRAINING_POLICY: &str = include_str!("../../config/ai-training-policy.md");
 
 /// Embedded canonical `robots.txt` content.
 pub const EMBEDDED_ROBOTS_TXT: &str = include_str!("../../robots.txt");
